@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ИСиТ в НИ — ДГТУ · Геймдизайн</title>
+  <meta name="description" content="Методические материалы курса «Информационные системы и технологии в научных исследованиях». Образовательная программа «Геймдизайн» (магистратура), ДГТУ. Доцент Трубчик И.С.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root,[data-theme="light"]{
+      --bg:#f2f6fb;--surface:#fff;--surface-2:#f8fafd;--surface-off:#edf2f8;
+      --border:#dce3ee;--divider:#e6ecf4;
+      --text:#1a2030;--muted:#566070;--faint:#9aa4b8;--inv:#fff;
+
+      /* Accent: teal-green — науки/исследования */
+      --pri:#0d7a6a;--pri-h:#0a5e52;--pri-a:#084840;--pri-l:#d4f0ea;--pri-m:#4da899;
+
+      --lec:#0d7a6a;--lec-bg:#d4f0ea;
+      --lec-soon:#6b7280;--lec-soon-bg:#f1f3f5;
+      --lab:#1e5799;--lab-bg:#dce8fa;
+      --task:#7a5200;--task-bg:#fef3d4;
+      --fold:#5c2f8e;--fold-bg:#ede5f8;
+      --ext:#0b6e8e;--ext-bg:#d6f0f8;
+      --zao:#9c1f1f;--zao-bg:#fce8e8;
+      --fin:#2d7a2d;--fin-bg:#e8f4e8;
+      --kr:#6b21a8;--kr-bg:#f3e8ff;--kr-m:#9333ea;
+      --quiz:#b45309;--quiz-bg:#fef3c7;
+
+      --r-sm:.375rem;--r-md:.5rem;--r-lg:.75rem;--r-xl:1rem;--r-full:9999px;
+      --sh-sm:0 1px 3px rgba(13,122,106,.07);--sh-md:0 4px 16px rgba(13,122,106,.11);--sh-lg:0 12px 40px rgba(13,122,106,.16);
+      --tr:160ms cubic-bezier(.16,1,.3,1);
+      --s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;--s5:1.25rem;--s6:1.5rem;
+      --s8:2rem;--s10:2.5rem;--s12:3rem;--s16:4rem;
+      --tx-xs:clamp(.75rem,.7rem + .25vw,.875rem);--tx-sm:clamp(.875rem,.8rem + .35vw,1rem);
+      --tx-base:clamp(1rem,.95rem + .25vw,1.125rem);--tx-lg:clamp(1.125rem,1rem + .75vw,1.5rem);
+      --tx-xl:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);--tx-2xl:clamp(2rem,1.5rem + 1.5vw,3rem);
+      --fw:Inter,system-ui,sans-serif;--fm:'JetBrains Mono',monospace;--cw:1040px;
+    }
+    [data-theme="dark"]{
+      --bg:#0d1520;--surface:#141f2e;--surface-2:#192538;--surface-off:#1a2940;
+      --border:#233050;--divider:#1e2b40;
+      --text:#d8e6f0;--muted:#7a90a8;--faint:#3a5060;--inv:#0d1520;
+      --pri:#3bbdaa;--pri-h:#52cbb8;--pri-a:#6ed8c6;--pri-l:#0e2e28;--pri-m:#1a6055;
+      --lec:#3bbdaa;--lec-bg:#0e2e28;
+      --lec-soon:#5a6880;--lec-soon-bg:#1a2030;
+      --lab:#5a9cf5;--lab-bg:#0e1e40;
+      --task:#e0a020;--task-bg:#2a2010;--fold:#b07ae0;--fold-bg:#1e153a;
+      --ext:#30b8e8;--ext-bg:#0e2030;--zao:#e85050;--zao-bg:#2a1010;
+      --fin:#6daa45;--fin-bg:#1a2e10;--kr:#c084fc;--kr-bg:#2e1a4a;--kr-m:#a855f7;
+      --quiz:#fbbf24;--quiz-bg:#2a1e00;
+      --sh-sm:0 1px 3px rgba(0,0,0,.3);--sh-md:0 4px 16px rgba(0,0,0,.4);--sh-lg:0 12px 40px rgba(0,0,0,.5);
+    }
+    @media(prefers-color-scheme:dark){:root:not([data-theme]){
+      --bg:#0d1520;--surface:#141f2e;--surface-2:#192538;--surface-off:#1a2940;--border:#233050;--divider:#1e2b40;
+      --text:#d8e6f0;--muted:#7a90a8;--faint:#3a5060;
+      --pri:#3bbdaa;--pri-h:#52cbb8;--pri-a:#6ed8c6;--pri-l:#0e2e28;--pri-m:#1a6055;
+      --lec:#3bbdaa;--lec-bg:#0e2e28;--lec-soon:#5a6880;--lec-soon-bg:#1a2030;
+      --lab:#5a9cf5;--lab-bg:#0e1e40;--task:#e0a020;--task-bg:#2a2010;
+      --fold:#b07ae0;--fold-bg:#1e153a;--ext:#30b8e8;--ext-bg:#0e2030;
+      --zao:#e85050;--zao-bg:#2a1010;--fin:#6daa45;--fin-bg:#1a2e10;
+      --kr:#c084fc;--kr-bg:#2e1a4a;--kr-m:#a855f7;--quiz:#fbbf24;--quiz-bg:#2a1e00;
+    }}
+
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;scroll-padding-top:5rem}
+    body{font-family:var(--fw);font-size:var(--tx-base);color:var(--text);background:var(--bg);min-height:100dvh;line-height:1.65}
+    img,svg{display:block;max-width:100%}
+    a{color:var(--pri);text-decoration:none;transition:color var(--tr)}
+    a:hover{color:var(--pri-h)}
+    button{cursor:pointer;background:none;border:none;font:inherit;color:inherit}
+    h1,h2,h3{text-wrap:balance;line-height:1.2}
+
+    /* ── HEADER ── */
+    .hdr{position:sticky;top:0;z-index:100;background:var(--surface);border-bottom:1px solid var(--border);box-shadow:var(--sh-sm)}
+    .hdr-in{max-width:var(--cw);margin:0 auto;padding:var(--s3) var(--s6);display:flex;align-items:center;gap:var(--s4)}
+    .logo{display:flex;align-items:center;gap:var(--s3);text-decoration:none;flex-shrink:0}
+    .logo-ic{width:36px;height:36px;flex-shrink:0}
+    .logo-tx{display:flex;flex-direction:column;line-height:1.2}
+    .logo-nm{font-size:var(--tx-sm);font-weight:700;color:var(--text)}
+    .logo-sb{font-size:var(--tx-xs);color:var(--muted)}
+    .hdr-nav{display:flex;gap:var(--s1);margin-left:auto;align-items:center}
+    .nav-a{font-size:var(--tx-sm);font-weight:500;color:var(--muted);padding:var(--s2) var(--s3);border-radius:var(--r-md);transition:color var(--tr),background var(--tr)}
+    .nav-a:hover{color:var(--pri);background:var(--pri-l)}
+    .th-btn{width:34px;height:34px;border-radius:var(--r-md);display:grid;place-items:center;color:var(--muted);border:1px solid var(--border);transition:color var(--tr),background var(--tr),border-color var(--tr)}
+    .th-btn:hover{color:var(--pri);border-color:var(--pri-m);background:var(--pri-l)}
+
+    /* ── HERO ── */
+    .hero{background:linear-gradient(135deg,#0d7a6a 0%,#0a5a4a 55%,#063830 100%);color:#fff;padding:var(--s16) var(--s6)}
+    .hero-in{max-width:var(--cw);margin:0 auto}
+    .badge{display:inline-flex;align-items:center;gap:var(--s2);background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:var(--r-full);padding:var(--s1) var(--s3);font-size:var(--tx-xs);font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-bottom:var(--s5)}
+    .hero h1{font-size:var(--tx-2xl);font-weight:800;margin-bottom:var(--s4);max-width:840px}
+    .hero-meta{display:flex;flex-wrap:wrap;gap:var(--s5);opacity:.85;font-size:var(--tx-sm);margin-bottom:var(--s8)}
+    .hero-meta span{display:flex;align-items:center;gap:var(--s2)}
+    .stats{display:flex;flex-wrap:wrap;gap:var(--s4)}
+    .stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);border-radius:var(--r-lg);padding:var(--s4) var(--s6);text-align:center;min-width:90px}
+    .stat-n{font-size:var(--tx-xl);font-weight:800;display:block;line-height:1}
+    .stat-l{font-size:var(--tx-xs);opacity:.8;margin-top:var(--s1)}
+
+    /* ── LAYOUT ── */
+    .wrap{max-width:var(--cw);margin:0 auto;padding:var(--s10) var(--s6)}
+
+    /* ── ALERT ── */
+    .alert{background:var(--pri-l);border:1px solid var(--pri-m);border-left:4px solid var(--pri);border-radius:var(--r-md);padding:var(--s4) var(--s5);font-size:var(--tx-sm);color:var(--pri-a);margin-bottom:var(--s6);display:flex;gap:var(--s3);align-items:flex-start}
+    [data-theme="dark"] .alert{color:#70d8c8}
+
+    /* ── LEGEND ── */
+    .legend{display:flex;flex-wrap:wrap;gap:var(--s3);margin-bottom:var(--s8)}
+    .leg{display:flex;align-items:center;gap:var(--s2);font-size:var(--tx-xs);color:var(--muted)}
+    .leg-dot{width:10px;height:10px;border-radius:var(--r-full);flex-shrink:0}
+
+    /* ── QUICK NAV ── */
+    .qnav{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:var(--s5) var(--s6);margin-bottom:var(--s10);box-shadow:var(--sh-sm)}
+    .qnav-t{font-size:var(--tx-sm);font-weight:700;margin-bottom:var(--s3);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+    .qnav-ls{display:flex;flex-wrap:wrap;gap:var(--s2)}
+    .qnav-a{font-size:var(--tx-sm);font-weight:500;padding:var(--s2) var(--s4);border-radius:var(--r-full);background:var(--surface-off);color:var(--muted);border:1px solid var(--border);transition:all var(--tr)}
+    .qnav-a:hover{background:var(--pri-l);color:var(--pri);border-color:var(--pri-m)}
+
+    /* ── SECTION ── */
+    .sec{margin-bottom:var(--s12)}
+    .sec-hdr{display:flex;align-items:center;gap:var(--s3);margin-bottom:var(--s6);padding-bottom:var(--s4);border-bottom:2px solid var(--pri-l)}
+    .sec-ic{width:40px;height:40px;background:var(--pri-l);border-radius:var(--r-md);display:grid;place-items:center;color:var(--pri);flex-shrink:0}
+    .sec-nm{font-size:var(--tx-lg);font-weight:700}
+    .sec-sb{font-size:var(--tx-sm);color:var(--muted);margin-top:2px}
+
+    /* ── GRID ── */
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:var(--s4)}
+
+    /* ── CARD ── */
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s3);box-shadow:var(--sh-sm);transition:box-shadow var(--tr),border-color var(--tr),transform var(--tr)}
+    .card:hover{box-shadow:var(--sh-md);border-color:var(--pri-m);transform:translateY(-2px)}
+    .card.soon{opacity:.75;border-style:dashed}
+    .card.soon:hover{transform:none;border-color:var(--lec-soon)}
+    .card-head{display:flex;align-items:flex-start;gap:var(--s3)}
+    .c-ic{width:40px;height:40px;border-radius:var(--r-md);display:grid;place-items:center;flex-shrink:0;font-size:18px}
+    .c-ic.lec{background:var(--lec-bg);color:var(--lec)}
+    .c-ic.soon{background:var(--lec-soon-bg);color:var(--lec-soon)}
+    .c-ic.lab{background:var(--lab-bg);color:var(--lab)}
+    .c-ic.task{background:var(--task-bg);color:var(--task)}
+    .c-ic.fold{background:var(--fold-bg);color:var(--fold)}
+    .c-ic.ext{background:var(--ext-bg);color:var(--ext)}
+    .c-ic.zao{background:var(--zao-bg);color:var(--zao)}
+    .c-ic.fin{background:var(--fin-bg);color:var(--fin)}
+    .c-ic.kr{background:var(--kr-bg);color:var(--kr)}
+    .c-ic.quiz{background:var(--quiz-bg);color:var(--quiz)}
+    .c-nm{font-size:var(--tx-sm);font-weight:600;color:var(--text);line-height:1.4}
+    .c-desc{font-size:var(--tx-xs);color:var(--muted);line-height:1.5;flex:1}
+    .pill{display:inline-flex;align-items:center;gap:var(--s1);font-size:var(--tx-xs);font-weight:600;border-radius:var(--r-full);padding:2px var(--s2);width:fit-content;margin-bottom:2px}
+    .pill.lec{background:var(--lec-bg);color:var(--lec)}
+    .pill.soon{background:var(--lec-soon-bg);color:var(--lec-soon)}
+    .pill.lab{background:var(--lab-bg);color:var(--lab)}
+    .pill.task{background:var(--task-bg);color:var(--task)}
+    .pill.fold{background:var(--fold-bg);color:var(--fold)}
+    .pill.ext{background:var(--ext-bg);color:var(--ext)}
+    .pill.zao{background:var(--zao-bg);color:var(--zao)}
+    .pill.fin{background:var(--fin-bg);color:var(--fin)}
+    .pill.kr{background:var(--kr-bg);color:var(--kr)}
+    .pill.quiz{background:var(--quiz-bg);color:var(--quiz)}
+    .btn{display:inline-flex;align-items:center;gap:var(--s2);font-size:var(--tx-xs);font-weight:600;padding:var(--s2) var(--s4);border-radius:var(--r-md);background:var(--pri-l);color:var(--pri);margin-top:auto;width:fit-content;border:1px solid transparent;transition:background var(--tr),color var(--tr)}
+    .btn:hover{background:var(--pri);color:var(--inv)}
+    .btn.lab-c{background:var(--lab-bg);color:var(--lab)}.btn.lab-c:hover{background:var(--lab);color:#fff}
+    .btn.zao-c{background:var(--zao-bg);color:var(--zao)}.btn.zao-c:hover{background:var(--zao);color:#fff}
+    .btn.task-c{background:var(--task-bg);color:var(--task)}.btn.task-c:hover{background:var(--task);color:#fff}
+    .btn.fin-c{background:var(--fin-bg);color:var(--fin)}.btn.fin-c:hover{background:var(--fin);color:#fff}
+    .btn.kr-c{background:var(--kr-bg);color:var(--kr)}.btn.kr-c:hover{background:var(--kr);color:#fff}
+    .btn.quiz-c{background:var(--quiz-bg);color:var(--quiz)}.btn.quiz-c:hover{background:var(--quiz);color:#fff}
+    .btn.disabled{opacity:.4;cursor:not-allowed;pointer-events:none;background:var(--surface-off);color:var(--faint);border-color:var(--border)}
+    .ftag{font-family:var(--fm);font-size:var(--tx-xs);background:var(--surface-off);color:var(--muted);border:1px solid var(--border);border-radius:var(--r-sm);padding:1px 6px;display:inline-block}
+    .soon-tag{font-size:var(--tx-xs);color:var(--lec-soon);font-style:italic}
+
+    /* ── KR HERO ── */
+    .kr-hero{background:linear-gradient(135deg,#6b21a8 0%,#4c1d95 60%,#2e1065 100%);border-radius:var(--r-xl);padding:var(--s8);color:#fff;display:grid;grid-template-columns:1fr auto;gap:var(--s6);align-items:start;margin-bottom:var(--s6);box-shadow:var(--sh-lg)}
+    .kr-hero h3{font-size:var(--tx-lg);font-weight:800;margin-bottom:var(--s3);line-height:1.25}
+    .kr-hero p{font-size:var(--tx-sm);opacity:.85;margin-bottom:var(--s5);max-width:540px}
+    .kr-hero-meta{display:flex;flex-wrap:wrap;gap:var(--s3);margin-bottom:var(--s5)}
+    .kr-meta-chip{display:inline-flex;align-items:center;gap:var(--s2);background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:var(--r-full);padding:var(--s1) var(--s3);font-size:var(--tx-xs);font-weight:600}
+    .kr-hero-btns{display:flex;flex-wrap:wrap;gap:var(--s3)}
+    .kr-btn-main{display:inline-flex;align-items:center;gap:var(--s2);font-size:var(--tx-sm);font-weight:700;padding:var(--s3) var(--s5);border-radius:var(--r-md);background:#fff;color:#4c1d95;transition:background var(--tr),transform var(--tr),box-shadow var(--tr);text-decoration:none}
+    .kr-btn-main:hover{background:#f3e8ff;transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+    .kr-btn-sec{display:inline-flex;align-items:center;gap:var(--s2);font-size:var(--tx-sm);font-weight:600;padding:var(--s3) var(--s5);border-radius:var(--r-md);background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);transition:background var(--tr),transform var(--tr);text-decoration:none}
+    .kr-btn-sec:hover{background:rgba(255,255,255,.25);color:#fff;transform:translateY(-1px)}
+    .kr-badge-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:var(--s3);flex-shrink:0}
+    .kr-num{font-size:clamp(3rem,8vw,5rem);font-weight:900;line-height:1;opacity:.25}
+    .kr-variants{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:var(--r-lg);padding:var(--s3) var(--s4);text-align:center}
+    .kr-variants-num{font-size:var(--tx-xl);font-weight:800;display:block;line-height:1}
+    .kr-variants-label{font-size:var(--tx-xs);opacity:.8;margin-top:2px}
+    .kr-checklist{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--s5) var(--s6);display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--s3);margin-bottom:var(--s4);box-shadow:var(--sh-sm)}
+    .kr-check-item{display:flex;align-items:center;gap:var(--s2);font-size:var(--tx-sm);color:var(--muted)}
+    .kr-check-dot{width:8px;height:8px;border-radius:var(--r-full);flex-shrink:0;background:var(--kr);opacity:.7}
+
+    /* ── FOOTER ── */
+    .ftr{border-top:1px solid var(--divider);padding:var(--s8) var(--s6);font-size:var(--tx-xs);color:var(--faint)}
+    .ftr-in{max-width:var(--cw);margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s4);align-items:center}
+    .ftr a{color:var(--muted)}.ftr a:hover{color:var(--pri)}
+
+    @media(max-width:640px){
+      .hdr-in,.wrap,.hero{padding-left:var(--s4);padding-right:var(--s4)}
+      .hero{padding-top:var(--s10);padding-bottom:var(--s10)}
+      .hero h1{font-size:clamp(1.4rem,5.5vw,2rem)}
+      .grid{grid-template-columns:1fr}
+      .nav-a span{display:none}
+      .stats{gap:var(--s3)}
+      .stat{padding:var(--s3) var(--s4)}
+      .kr-hero{grid-template-columns:1fr}
+      .kr-badge-wrap{display:none}
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-in">
+    <a href="#" class="logo">
+      <svg class="logo-ic" viewBox="0 0 36 36" fill="none" aria-label="Логотип">
+        <rect width="36" height="36" rx="8" fill="var(--pri)"/>
+        <!-- ИС monogram -->
+        <path d="M7 10v16M7 18h10M17 10v16" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M22 10h7M25.5 10v16M22 26h7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="logo-tx">
+        <span class="logo-nm">ИСиТ в НИ</span>
+        <span class="logo-sb">ДГТУ · Геймдизайн</span>
+      </div>
+    </a>
+    <nav class="hdr-nav">
+      <a href="#kr" class="nav-a"><span>КР</span></a>
+      <a href="#lectures" class="nav-a"><span>Лекции</span></a>
+      <a href="#labs" class="nav-a"><span>Лаборат.</span></a>
+      <a href="#tasks" class="nav-a"><span>Сдача</span></a>
+      <a href="#exam" class="nav-a"><span>Экзамен</span></a>
+      <button class="th-btn" data-theme-toggle aria-label="Тема"></button>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-in">
+    <div class="badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      Магистратура · 09.04.02 · 1 семестр
+    </div>
+    <h1>Информационные системы и технологии в научных исследованиях</h1>
+    <div class="hero-meta">
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/></svg>Трубчик И.С., к.ф.-м.н., доцент</span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Образовательная программа «Геймдизайн»</span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>ДГТУ, кафедра ИСТ</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="stat-n">8</span><div class="stat-l">Лекций</div></div>
+      <div class="stat"><span class="stat-n">12</span><div class="stat-l">Лаборат.</div></div>
+      <div class="stat"><span class="stat-n">12</span><div class="stat-l">Заданий</div></div>
+      <div class="stat"><span class="stat-n">1</span><div class="stat-l">Экзамен</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main class="wrap">
+
+  <div class="alert">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    <div>Для скачивания файлов необходима авторизация на <a href="https://do.skif.donstu.ru/course/view.php?id=1291" target="_blank" rel="noopener" style="font-weight:600">do.skif.donstu.ru</a>. Карточки с пометкой «Скоро» будут активированы после загрузки материала преподавателем.</div>
+  </div>
+
+  <div class="legend">
+    <span class="leg"><span class="leg-dot" style="background:var(--lec)"></span>Лекция (доступна)</span>
+    <span class="leg"><span class="leg-dot" style="background:var(--lec-soon)"></span>Лекция (скоро)</span>
+    <span class="leg"><span class="leg-dot" style="background:var(--lab)"></span>Лабораторная работа</span>
+    <span class="leg"><span class="leg-dot" style="background:var(--task)"></span>Сдача задания</span>
+    <span class="leg"><span class="leg-dot" style="background:var(--zao)"></span>Заочники</span>
+    <span class="leg"><span class="leg-dot" style="background:var(--quiz)"></span>Экзамен-тест</span>
+    <span class="leg"><span class="leg-dot" style="background:var(--kr)"></span>КР</span>
+  </div>
+
+  <nav class="qnav">
+    <div class="qnav-t">Разделы</div>
+    <div class="qnav-ls">
+      <a href="#kr" class="qnav-a">📝 Контрольная работа</a>
+      <a href="#lectures" class="qnav-a">📖 Лекции (2 доступно + 6 скоро)</a>
+      <a href="#labs" class="qnav-a">🔬 Лабораторные (10 PDF)</a>
+      <a href="#tasks" class="qnav-a">✅ Сдача работ (12)</a>
+      <a href="#zaochnik" class="qnav-a">📦 Заочникам</a>
+      <a href="#exam" class="qnav-a">🎓 Экзамен</a>
+    </div>
+  </nav>
+
+  <!-- ══ KR ══ -->
+  <section class="sec" id="kr">
+    <div class="sec-hdr">
+      <div class="sec-ic" style="background:var(--kr-bg);color:var(--kr)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="12" y2="17"/></svg>
+      </div>
+      <div>
+        <div class="sec-nm">Контрольная работа № 1</div>
+        <div class="sec-sb">Заочная форма обучения · 20 вариантов · DOCX</div>
+      </div>
+    </div>
+
+    <div class="kr-hero">
+      <div>
+        <h3>Методические указания и задания к КР № 1</h3>
+        <p>Полный пакет: 20 вариантов заданий, требования к оформлению, рубрикатор оценивания (ОПК-7.1, 100 баллов), 60 контрольных вопросов к экзамену и разбор варианта 20 (Приложение Г).</p>
+        <div class="kr-hero-meta">
+          <span class="kr-meta-chip">📅 2026 г.</span>
+          <span class="kr-meta-chip">📄 39 страниц</span>
+          <span class="kr-meta-chip">🎓 09.04.02 · Геймдизайн · Заочное</span>
+          <span class="kr-meta-chip">👩‍🏫 Трубчик И.С.</span>
+        </div>
+        <div class="kr-hero-btns">
+          <a href="https://github.com/IrinaZeroDev/info-systems-technologies-research/raw/main/KR1_ISiT_NI_zaochniki_2026.docx"
+             target="_blank" rel="noopener" class="kr-btn-main">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Скачать DOCX
+          </a>
+          <a href="https://do.skif.donstu.ru/mod/assign/view.php?id=146000"
+             target="_blank" rel="noopener" class="kr-btn-sec">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Сдать на СКИФ →
+          </a>
+        </div>
+      </div>
+      <div class="kr-badge-wrap">
+        <div class="kr-num">КР1</div>
+        <div class="kr-variants">
+          <span class="kr-variants-num">20</span>
+          <div class="kr-variants-label">вариантов</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kr-checklist">
+      <div class="kr-check-item"><span class="kr-check-dot"></span>Введение и правила оформления</div>
+      <div class="kr-check-item"><span class="kr-check-dot"></span>Механизм выбора варианта (Z mod 20)</div>
+      <div class="kr-check-item"><span class="kr-check-dot"></span>Структура контрольной работы</div>
+      <div class="kr-check-item"><span class="kr-check-dot"></span>Компетенция ОПК-7 · индикатор ОПК-7.1</div>
+      <div class="kr-check-item"><span class="kr-check-dot"></span>Рубрикатор: 8 критериев · 100 баллов</div>
+      <div class="kr-check-item"><span class="kr-check-dot"></span>20 вариантов (теория + практика)</div>
+      <div class="kr-check-item"><span class="kr-check-dot"></span>60 контрольных вопросов к экзамену</div>
+      <div class="kr-check-item"><span class="kr-check-dot"></span>Приложение Г: разбор варианта 20</div>
+    </div>
+
+    <div class="alert" style="margin-bottom:var(--s4)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div><strong>Выбор варианта:</strong> V = Z&nbsp;mod&nbsp;20, где Z — номер зачётной книжки (7 цифр). Если результат равен 0, берётся вариант&nbsp;20. Пример: 1234567&nbsp;mod&nbsp;20 = 7 → вариант&nbsp;7.</div>
+    </div>
+
+    <div style="background:var(--kr-bg);border:1px solid var(--kr-m);border-left:4px solid var(--kr);border-radius:var(--r-md);padding:var(--s4) var(--s5);display:flex;gap:var(--s3);align-items:flex-start;font-size:var(--tx-sm);color:var(--kr)">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:1px"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <div>
+        <strong>Сдача работы на СКИФ:</strong> загрузите готовую КР не позднее чем за 1 день до начала сессии.
+        Название файла:&nbsp;<code style="font-family:var(--fm);font-size:var(--tx-xs);background:rgba(107,33,168,.12);padding:1px 6px;border-radius:3px">КР1_ИСиТ_НИ_Фамилия_Группа_ВариантНН.docx</code><br>
+        <a href="https://do.skif.donstu.ru/mod/assign/view.php?id=146000" target="_blank" rel="noopener"
+           style="font-weight:700;display:inline-flex;align-items:center;gap:var(--s1);margin-top:var(--s3);color:var(--kr)">
+          Загрузить работу на СКИФ
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ LECTURES ══ -->
+  <section class="sec" id="lectures">
+    <div class="sec-hdr">
+      <div class="sec-ic">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      </div>
+      <div>
+        <div class="sec-nm">Лекции</div>
+        <div class="sec-sb">2 доступны на СКИФ · 6 появятся по мере проведения занятий</div>
+      </div>
+    </div>
+    <div class="grid">
+
+      <!-- Лекция 1 — доступна -->
+      <div class="card">
+        <div class="card-head">
+          <div class="c-ic lec">📖</div>
+          <div><div class="pill lec">Лекция 1</div><div class="c-nm">Введение в информационные системы в исследованиях</div></div>
+        </div>
+        <div class="c-desc">Понятие информационной системы, её роль в научных исследованиях; обзор современного ПО и платформ.</div>
+        <span class="ftag">СКИФ</span>
+        <a href="https://do.skif.donstu.ru/mod/resource/view.php?id=139955" target="_blank" rel="noopener" class="btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Открыть на СКИФ
+        </a>
+      </div>
+
+      <!-- Лекция 2 — доступна -->
+      <div class="card">
+        <div class="card-head">
+          <div class="c-ic lec">📖</div>
+          <div><div class="pill lec">Лекция 2</div><div class="c-nm">Моделирование и симуляции как инструменты исследований</div></div>
+        </div>
+        <div class="c-desc">Методы математического и компьютерного моделирования; применение симуляций в научно-исследовательской практике.</div>
+        <span class="ftag">СКИФ</span>
+        <a href="https://do.skif.donstu.ru/mod/resource/view.php?id=140265" target="_blank" rel="noopener" class="btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Открыть на СКИФ
+        </a>
+      </div>
+
+      <!-- Лекции 3–8 — скоро -->
+      <div class="card soon">
+        <div class="card-head">
+          <div class="c-ic soon">🕒</div>
+          <div><div class="pill soon">Лекция 3 · Скоро</div><div class="c-nm">Базы данных и системы управления знаниями в исследовательской среде</div></div>
+        </div>
+        <div class="c-desc">Реляционные и NoSQL СУБД; онтологии и базы знаний; работа с научными репозиториями и открытыми данными.</div>
+        <span class="soon-tag">Материал появится после загрузки преподавателем</span>
+        <span class="btn disabled">Ожидается на СКИФ</span>
+      </div>
+
+      <div class="card soon">
+        <div class="card-head">
+          <div class="c-ic soon">🕒</div>
+          <div><div class="pill soon">Лекция 4 · Скоро</div><div class="c-nm">Методы анализа данных в научных исследованиях</div></div>
+        </div>
+        <div class="c-desc">Статистический анализ, регрессия, кластеризация; инструменты Python/R для обработки научных данных; воспроизводимость результатов.</div>
+        <span class="soon-tag">Материал появится после загрузки преподавателем</span>
+        <span class="btn disabled">Ожидается на СКИФ</span>
+      </div>
+
+      <div class="card soon">
+        <div class="card-head">
+          <div class="c-ic soon">🕒</div>
+          <div><div class="pill soon">Лекция 5 · Скоро</div><div class="c-nm">Машинное обучение в научных исследованиях</div></div>
+        </div>
+        <div class="c-desc">Supervised и unsupervised методы МО; применение нейронных сетей к задачам анализа научных данных; этические аспекты.</div>
+        <span class="soon-tag">Материал появится после загрузки преподавателем</span>
+        <span class="btn disabled">Ожидается на СКИФ</span>
+      </div>
+
+      <div class="card soon">
+        <div class="card-head">
+          <div class="c-ic soon">🕒</div>
+          <div><div class="pill soon">Лекция 6 · Скоро</div><div class="c-nm">Информационные системы для управления исследовательскими проектами</div></div>
+        </div>
+        <div class="c-desc">Цифровые платформы управления НИР; системы версионирования; публикация и обмен данными; интеграция с научными сетями.</div>
+        <span class="soon-tag">Материал появится после загрузки преподавателем</span>
+        <span class="btn disabled">Ожидается на СКИФ</span>
+      </div>
+
+      <div class="card soon">
+        <div class="card-head">
+          <div class="c-ic soon">🕒</div>
+          <div><div class="pill soon">Лекция 7 · Скоро</div><div class="c-nm">Визуализация научных данных и результатов исследований</div></div>
+        </div>
+        <div class="c-desc">Принципы инфографики; интерактивные дашборды; инструменты Matplotlib, Seaborn, Plotly; подготовка иллюстраций для публикаций.</div>
+        <span class="soon-tag">Материал появится после загрузки преподавателем</span>
+        <span class="btn disabled">Ожидается на СКИФ</span>
+      </div>
+
+      <div class="card soon">
+        <div class="card-head">
+          <div class="c-ic soon">🕒</div>
+          <div><div class="pill soon">Лекция 8 · Скоро</div><div class="c-nm">Публикация и апробация научных результатов</div></div>
+        </div>
+        <div class="c-desc">Цикл научной публикации; требования ВАК, РИНЦ, Scopus; инструменты управления библиографией; представление результатов на конференциях.</div>
+        <span class="soon-tag">Материал появится после загрузки преподавателем</span>
+        <span class="btn disabled">Ожидается на СКИФ</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ LABS ══ -->
+  <section class="sec" id="labs">
+    <div class="sec-hdr">
+      <div class="sec-ic" style="background:var(--lab-bg);color:var(--lab)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2v17.5c0 1.4-1.1 2.5-2.5 2.5s-2.5-1.1-2.5-2.5V2"/><path d="M8.5 2h7"/><path d="M14.5 16h-5"/></svg>
+      </div>
+      <div>
+        <div class="sec-nm">Лабораторные работы</div>
+        <div class="sec-sb">10 заданий PDF на СКИФ · ЛР 7 и 8 в разработке</div>
+      </div>
+    </div>
+
+    <div class="alert" style="margin-bottom:var(--s6)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div>Все задания к лабораторным работам находятся в папке <a href="https://do.skif.donstu.ru/mod/folder/view.php?id=145856" target="_blank" rel="noopener" style="font-weight:600">«Лабораторные работы»</a> на СКИФ. ЛР 7 и 8 будут добавлены позже.</div>
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-head"><div class="c-ic lab">🔬</div><div><div class="pill lab">ЛР №1</div><div class="c-nm">Лабораторная работа №1</div></div></div>
+        <span class="ftag">PDF</span>
+        <a href="https://do.skif.donstu.ru/pluginfile.php/602823/mod_folder/content/0/%D0%9C%D0%9C_%D0%BB%D0%B0%D0%B1.%D1%80%D0%B0%D0%B1.1.pdf?forcedownload=1" target="_blank" rel="noopener" class="btn lab-c">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Скачать PDF
+        </a>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="c-ic lab">🔬</div><div><div class="pill lab">ЛР №2</div><div class="c-nm">Лабораторная работа №2</div></div></div>
+        <span class="ftag">PDF</span>
+        <a href="https://do.skif.donstu.ru/pluginfile.php/602823/mod_folder/content/0/%D0%9C%D0%9C_%D0%BB%D0%B0%D0%B1.%D1%80%D0%B0%D0%B1.2.pdf?forcedownload=1" target="_blank" rel="noopener" class="btn lab-c">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Скачать PDF
+        </a>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="c-ic lab">🔬</div><div><div class="pill lab">ЛР №3</div><div class="c-nm">Лабораторная работа №3</div></div></div>
+        <span class="ftag">PDF</span>
+        <a href="https://do.skif.donstu.ru/pluginfile.php/602823/mod_folder/content/0/%D0%9C%D0%9C_%D0%BB%D0%B0%D0%B1.%D1%80%D0%B0%D0%B1.3.pdf?forcedownload=1" target="_blank" rel="noopener" class="btn lab-c">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Скачать PDF
+        </a>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="c-ic lab">🔬</div><div><div class="pill lab">ЛР №4</div><div class="c-nm">Лабораторная работа №4</div></div></div>
+        <span class="ftag">PDF</span>
+        <a href="https://do.skif.donstu.ru/pluginfile.php/602823/mod_folder/content/0/%D0%9C%D0%9C_%D0%BB%D0%B0%D0%B1.%D1%80%D0%B0%D0%B1.4.pdf?forcedownload=1" target="_blank" rel="noopener" class="btn lab-c">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Скачать PDF
+        </a>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="c-ic lab">🔬</div><div><div class="pill lab">ЛР №5</div><div class="c-nm">Лабораторная работа №5</div></div></div>
+        <span class="ftag">PDF</span>
+        <a href="https://do.skif.donstu.ru/pluginfile.php/602823/mod_folder/content/0/%D0%9C%D0%9C_%D0%BB%D0%B0%D0%B1.%D1%80%D0%B0%D0%B1.5.pdf?forcedownload=1" target="_blank" rel="noopener" class="btn lab-c">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Скачать PDF
+        </a>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="c-ic lab">🔬</div><div><div class="pill lab">ЛР №6</div><div class="c-nm">Лабораторная работа №6</div></div></div>
+        <span class="ftag">PDF</span>
+        <a href="https://do.skif.donstu.ru/pluginfile.php/602823/mod_folder/content/0/%D0%9C%D0%9C_%D0%BB%D0%B0%D0%B1.%D1%80%D0%B0%D0%B1.6.pdf?forcedownload=1" target="_blank" rel="noopener" class="btn lab-c">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Скачать PDF
+        </a>
+      </div>
+
+      <!-- ЛР 7 — скоро -->
+      <div class="card soon">
+        <div class="card-head"><div class="c-ic soon">🕒</div><div><div class="pill soon">ЛР №7 · Скоро</div><div class="c-nm">Лабораторная работа №7</div></div></div>
+        <div class="c-desc">Файл ещё не загружен преподавателем.</div>
+        <span class="btn disabled">Ожидается на СКИФ</span>
+      </div>
+
+      <!-- ЛР 8 — скоро -->
+      <div class="card soon">
+        <div class="card-head"><div class="c-ic soon">🕒</div><div><div class="pill soon">ЛР №8 · Скоро</div><div class="c-nm">Лабораторная работа №8</div></div></div>
+        <div class="c-desc">Файл ещё не загружен преподавателем.</div>
+        <span class="btn disabled">Ожидается на СКИФ</span>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="c-ic lab">🔬</div><div><div class="pill lab">ЛР №9</div><div class="c-nm">Лабораторная работа №9</div></div></div>
+        <span class="ftag">PDF</span>
+        <a href="https://do.skif.donstu.ru/pluginfile.php/602823/mod_folder/content/0/%D0%9C%D0%9C_%D0%BB%D0%B0%D0%B1.%D1%80%D0%B0%D0%B1.9.pdf?forcedownload=1" target="_blank" rel="noopener" class="btn lab-c">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Скачать PDF
+        </a>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="c-ic lab">🔬</div><div><div class="pill lab">ЛР №10</div><div class="c-nm">Лабораторная работа №10</div></div></div>
+        <span class="ftag">PDF</span>
+        <a href="https://do.skif.donstu.ru/pluginfile.php/602823/mod_folder/content/0/%D0%9C%D0%9C_%D0%BB%D0%B0%D0%B1.%D1%80%D0%B0%D0%B1.10.pdf?forcedownload=1" target="_blank" rel="noopener" class="btn lab-c">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Скачать PDF
+        </a>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="c-ic lab">🔬</div><div><div class="pill lab">ЛР №11</div><div class="c-nm">Лабораторная работа №11</div></div></div>
+        <span class="ftag">PDF</span>
+        <a href="https://do.skif.donstu.ru/pluginfile.php/602823/mod_folder/content/0/%D0%9C%D0%9C_%D0%BB%D0%B0%D0%B1.%D1%80%D0%B0%D0%B1.11.pdf?forcedownload=1" target="_blank" rel="noopener" class="btn lab-c">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Скачать PDF
+        </a>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="c-ic lab">🔬</div><div><div class="pill lab">ЛР №12</div><div class="c-nm">Лабораторная работа №12</div></div></div>
+        <span class="ftag">PDF</span>
+        <a href="https://do.skif.donstu.ru/pluginfile.php/602823/mod_folder/content/0/%D0%9C%D0%9C_%D0%BB%D0%B0%D0%B1.%D1%80%D0%B0%D0%B1.12.pdf?forcedownload=1" target="_blank" rel="noopener" class="btn lab-c">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Скачать PDF
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ TASKS ══ -->
+  <section class="sec" id="tasks">
+    <div class="sec-hdr">
+      <div class="sec-ic" style="background:var(--task-bg);color:var(--task)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      </div>
+      <div>
+        <div class="sec-nm">Сдача лабораторных (очное)</div>
+        <div class="sec-sb">12 ссылок для загрузки выполненных работ</div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="card-head"><div class="c-ic task">✅</div><div><div class="pill task">Задание</div><div class="c-nm">Сдать лабораторную работу №1</div></div></div><a href="https://do.skif.donstu.ru/mod/assign/view.php?id=145857" target="_blank" rel="noopener" class="btn task-c">Загрузить работу →</a></div>
+      <div class="card"><div class="card-head"><div class="c-ic task">✅</div><div><div class="pill task">Задание</div><div class="c-nm">Сдать лабораторную работу №2</div></div></div><a href="https://do.skif.donstu.ru/mod/assign/view.php?id=145858" target="_blank" rel="noopener" class="btn task-c">Загрузить работу →</a></div>
+      <div class="card"><div class="card-head"><div class="c-ic task">✅</div><div><div class="pill task">Задание</div><div class="c-nm">Сдать лабораторную работу №3</div></div></div><a href="https://do.skif.donstu.ru/mod/assign/view.php?id=145859" target="_blank" rel="noopener" class="btn task-c">Загрузить работу →</a></div>
+      <div class="card"><div class="card-head"><div class="c-ic task">✅</div><div><div class="pill task">Задание</div><div class="c-nm">Сдать лабораторную работу №4</div></div></div><a href="https://do.skif.donstu.ru/mod/assign/view.php?id=145860" target="_blank" rel="noopener" class="btn task-c">Загрузить работу →</a></div>
+      <div class="card"><div class="card-head"><div class="c-ic task">✅</div><div><div class="pill task">Задание</div><div class="c-nm">Сдать лабораторную работу №5</div></div></div><a href="https://do.skif.donstu.ru/mod/assign/view.php?id=145861" target="_blank" rel="noopener" class="btn task-c">Загрузить работу →</a></div>
+      <div class="card"><div class="card-head"><div class="c-ic task">✅</div><div><div class="pill task">Задание</div><div class="c-nm">Сдать лабораторную работу №6</div></div></div><a href="https://do.skif.donstu.ru/mod/assign/view.php?id=145862" target="_blank" rel="noopener" class="btn task-c">Загрузить работу →</a></div>
+      <div class="card"><div class="card-head"><div class="c-ic task">✅</div><div><div class="pill task">Задание</div><div class="c-nm">Сдать лабораторную работу №7</div></div></div><a href="https://do.skif.donstu.ru/mod/assign/view.php?id=145863" target="_blank" rel="noopener" class="btn task-c">Загрузить работу →</a></div>
+      <div class="card"><div class="card-head"><div class="c-ic task">✅</div><div><div class="pill task">Задание</div><div class="c-nm">Сдать лабораторную работу №8</div></div></div><a href="https://do.skif.donstu.ru/mod/assign/view.php?id=145864" target="_blank" rel="noopener" class="btn task-c">Загрузить работу →</a></div>
+      <div class="card"><div class="card-head"><div class="c-ic task">✅</div><div><div class="pill task">Задание</div><div class="c-nm">Сдать лабораторную работу №9</div></div></div><a href="https://do.skif.donstu.ru/mod/assign/view.php?id=145865" target="_blank" rel="noopener" class="btn task-c">Загрузить работу →</a></div>
+      <div class="card"><div class="card-head"><div class="c-ic task">✅</div><div><div class="pill task">Задание</div><div class="c-nm">Сдать лабораторную работу №10</div></div></div><a href="https://do.skif.donstu.ru/mod/assign/view.php?id=145866" target="_blank" rel="noopener" class="btn task-c">Загрузить работу →</a></div>
+      <div class="card"><div class="card-head"><div class="c-ic task">✅</div><div><div class="pill task">Задание</div><div class="c-nm">Сдать лабораторную работу №11</div></div></div><a href="https://do.skif.donstu.ru/mod/assign/view.php?id=145867" target="_blank" rel="noopener" class="btn task-c">Загрузить работу →</a></div>
+      <div class="card"><div class="card-head"><div class="c-ic task">✅</div><div><div class="pill task">Задание</div><div class="c-nm">Сдать лабораторную работу №12</div></div></div><a href="https://do.skif.donstu.ru/mod/assign/view.php?id=145868" target="_blank" rel="noopener" class="btn task-c">Загрузить работу →</a></div>
+    </div>
+  </section>
+
+  <!-- ══ ZAOCHNIK ══ -->
+  <section class="sec" id="zaochnik">
+    <div class="sec-hdr">
+      <div class="sec-ic" style="background:var(--zao-bg);color:var(--zao)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      </div>
+      <div>
+        <div class="sec-nm">Заочникам</div>
+        <div class="sec-sb">Контрольная работа для заочной формы</div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-head"><div class="c-ic zao">📝</div><div><div class="pill zao">Контрольная</div><div class="c-nm">Сдать контрольную работу №1 (заочники)</div></div></div>
+        <div class="c-desc">Форма загрузки выполненной КР для студентов заочной формы. Сдать до начала сессии.</div>
+        <a href="https://do.skif.donstu.ru/mod/assign/view.php?id=146000" target="_blank" rel="noopener" class="btn zao-c">Загрузить КР →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ EXAM ══ -->
+  <section class="sec" id="exam">
+    <div class="sec-hdr">
+      <div class="sec-ic" style="background:var(--fin-bg);color:var(--fin)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+      </div>
+      <div>
+        <div class="sec-nm">Экзамен и страница курса</div>
+        <div class="sec-sb">Итоговый контроль знаний</div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-head"><div class="c-ic quiz">📋</div><div><div class="pill quiz">Экзамен-тест</div><div class="c-nm">Экзамен, 1-й семестр</div></div></div>
+        <div class="c-desc">Онлайн-тест в системе Moodle. Доступен в период сессии. Требуется авторизация на СКИФ.</div>
+        <a href="https://do.skif.donstu.ru/mod/quiz/view.php?id=145994" target="_blank" rel="noopener" class="btn quiz-c">Перейти к тесту →</a>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="c-ic fin">🌐</div><div><div class="pill fin">Moodle</div><div class="c-nm">Страница курса на СКИФ ДГТУ</div></div></div>
+        <div class="c-desc">Основная страница образовательной программы «Геймдизайн» со всеми дисциплинами. Требует авторизации.</div>
+        <a href="https://do.skif.donstu.ru/course/view.php?id=1291" target="_blank" rel="noopener" class="btn fin-c">Открыть курс →</a>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="c-ic ext">🔗</div><div><div class="pill ext">Зеркало</div><div class="c-nm">Тестовая платформа СКИФ</div></div></div>
+        <div class="c-desc">Дополнительная версия курса на тестовом сервере ДГТУ.</div>
+        <a href="https://skif.donstu.ru/test/course/view.php?id=10982" target="_blank" rel="noopener" class="btn">Перейти →</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="ftr">
+  <div class="ftr-in">
+    <div>
+      <strong>ИСиТ в НИ</strong> — Информационные системы и технологии в научных исследованиях<br>
+      Кафедра ИСТ · ДГТУ · Образовательная программа «Геймдизайн» 09.04.02 · 1 семестр · Доцент Трубчик И.С.
+    </div>
+    <div style="display:flex;gap:var(--s4);align-items:center">
+      <a href="https://do.skif.donstu.ru/course/view.php?id=1291" target="_blank" rel="noopener">Moodle ДГТУ</a>
+      <a href="https://github.com/IrinaZeroDev/info-systems-technologies-research" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://donstu.ru" target="_blank" rel="noopener">ДГТУ</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const t=document.querySelector('[data-theme-toggle]'),r=document.documentElement;
+  let d=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+  r.setAttribute('data-theme',d);upd();
+  t&&t.addEventListener('click',()=>{d=d==='dark'?'light':'dark';r.setAttribute('data-theme',d);upd();});
+  function upd(){if(!t)return;t.innerHTML=d==='dark'
+    ?'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+    :'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';}
+})();
+</script>
+</body>
+</html>
